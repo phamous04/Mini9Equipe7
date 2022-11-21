@@ -7,6 +7,7 @@ import java.awt.geom.Rectangle2D;
 import javax.swing.JPanel;
 
 import dessinableschimie.Atome;
+import dessinablesdivers.Eprouvette;
 import dessinablesdivers.Etoile;
 
 /**
@@ -24,6 +25,7 @@ public class Scene extends JPanel {
 	private double diamExtEtoile = 15;
 	private int nbNeutrons=1;
 	private int noAtomique=1;
+	private Eprouvette eprouvette;
 
 	public Scene() {
 		setBackground(Color.black);
@@ -58,7 +60,10 @@ public class Scene extends JPanel {
 		g2d.translate(diamExtEtoile*2.2, 0); //on espace un peu les etoiles
 		etoileVerte.dessiner(g2d);
 		g2d.translate(diamExtEtoile*2.2, 0);
-		etoileVerte.dessiner(g2d);	
+		etoileVerte.dessiner(g2d);
+		
+		
+		//eprouvette = new Eprouvette(, , , , );
 	
 	}//fin paintComponent
 
