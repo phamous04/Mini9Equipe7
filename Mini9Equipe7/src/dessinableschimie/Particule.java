@@ -85,23 +85,24 @@ public class Particule implements Dessinable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		
+		Graphics2D g2dCopy = (Graphics2D)g2d.create();
 		//cercle plein	
-		g2d.setColor(couleurFond);
-		g2d.fill(cercle);
+		g2dCopy.setColor(couleurFond);
+		g2dCopy.fill(cercle);
 	
 		//contour
-		g2d.setColor(couleurTraits);
-		g2d.draw(cercle);
+		g2dCopy.setColor(couleurTraits);
+		g2dCopy.draw(cercle);
 	
 		//dessin des symboles + et -
 		if (type == TypeParticule.PROTON || type == TypeParticule.ELECTRON  ) {
 			//on dessine le "moins"
-			g2d.fill(barre);
+			g2dCopy.fill(barre);
 			
 			if (type == TypeParticule.PROTON ) {
 				//on dessine aussi la barre verticale du "plus"
-				g2d.rotate(Math.PI/2, centreX, centreY);
-				g2d.fill(barre);
+				g2dCopy.rotate(Math.PI/2, centreX, centreY);
+				g2dCopy.fill(barre);
 			}
 		} //fin dessin des symboles	
 	}

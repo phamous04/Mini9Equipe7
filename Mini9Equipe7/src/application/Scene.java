@@ -67,7 +67,8 @@ public class Scene extends JPanel {
 	}
 
 	public void setNbNeutrons(int nbNeutrons) {
-	
+		this.nbNeutrons = nbNeutrons;
+		repaint();
 	}
 
 	public int getNoAtomique() {
@@ -75,7 +76,8 @@ public class Scene extends JPanel {
 	}
 
 	public void setNoAtomique(int noAtomique) {
-	
+		this.noAtomique = noAtomique;
+		repaint();
 	}
 	
 
