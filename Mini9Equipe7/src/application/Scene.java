@@ -1,4 +1,5 @@
 package application;
+
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -11,8 +12,8 @@ import dessinablesdivers.Bordure;
 import dessinablesdivers.Etoile;
 
 /**
- * Composant graphique qui crée et dessine un atome, lui-meme
- * composé de particules et d'orbites
+ * Composant graphique qui crée et dessine un atome, lui-meme composé de
+ * particules et d'orbites
  * 
  * @author Caroline Houle
  *
@@ -20,12 +21,16 @@ import dessinablesdivers.Etoile;
 
 public class Scene extends JPanel {
 	private static final long serialVersionUID = 1L;
-	private Atome atome=null;
+	private Atome atome = null;
 	private Etoile etoileVerte;
 	private Bordure bordure;
 	private double diamExtEtoile = 15;
-	private int nbNeutrons=1;
-	private int noAtomique=1;
+	private int nbNeutrons = 1;
+	private int noAtomique = 1;
+	private final double positionsBordureX = 10, positionsBordureY = 75;
+	private final double dimentionsBordureX = 175, dimentionsBordureY = 35;
+	private final int nbBordureRepetitions = 4;
+
 	/**
 	 * @wbp.nonvisual location=46,249
 	 */
@@ -34,41 +39,43 @@ public class Scene extends JPanel {
 		setBackground(Color.black);
 		creerObjetsDessinables();
 	}
-	
+
 	/**
-	 * Creation des divers objets dessinables qui ne dépendent
-	 * ni de getWidth ni de getHeight et qui sont prets au demarrage
+	 * Creation des divers objets dessinables qui ne dépendent ni de getWidth ni de
+	 * getHeight et qui sont prets au demarrage
 	 */
-	private void creerObjetsDessinables () {
-		etoileVerte = new Etoile(10, 10, diamExtEtoile, diamExtEtoile/2.0);
-		
+	private void creerObjetsDessinables() {
+		etoileVerte = new Etoile(10, 10, diamExtEtoile, diamExtEtoile / 2.0);
+
 	}
-	
+
 	/**
 	 * Methode de dessin du composant (redefinition)
+	 * 
 	 * @param g Le contexte graphique
 	 */
 	@Override
-	public void paintComponent(Graphics g) {		
+	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-		
+
 		g2d.setColor(Color.green);
 
-		atome = new Atome(noAtomique, nbNeutrons, getWidth()/2.0, getHeight()/2.0);
+		atome = new Atome(noAtomique, nbNeutrons, getWidth() / 2.0, getHeight() / 2.0);
 		atome.dessiner(g2d);
-		
-		bordure = new Bordure(10, getHeight() - 75, getWidth() / 3.0, 35.0, 4);
+
+		bordure = new Bordure(positionsBordureX, getHeight() - positionsBordureY, dimentionsBordureX,
+				dimentionsBordureY, nbBordureRepetitions);
 		bordure.dessiner(g2d);
-		
-		g2d.drawString("Ceci devrait être écrit en vert", 10,getHeight()-10);
+
+		g2d.drawString("Ceci devrait être écrit en vert", 10, getHeight() - 10);
 		etoileVerte.dessiner(g2d);
-		g2d.translate(diamExtEtoile*2.2, 0); //on espace un peu les etoiles
+		g2d.translate(diamExtEtoile * 2.2, 0); // on espace un peu les etoiles
 		etoileVerte.dessiner(g2d);
-		g2d.translate(diamExtEtoile*2.2, 0);
-		etoileVerte.dessiner(g2d);	
-	
-	}//fin paintComponent
+		g2d.translate(diamExtEtoile * 2.2, 0);
+		etoileVerte.dessiner(g2d);
+
+	}// fin paintComponent
 
 	public int getNbNeutrons() {
 		return nbNeutrons;
@@ -87,6 +94,5 @@ public class Scene extends JPanel {
 		this.noAtomique = noAtomique;
 		repaint();
 	}
-	
 
-}//fin classe
+}// fin classe
