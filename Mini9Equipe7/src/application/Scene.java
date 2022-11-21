@@ -1,0 +1,82 @@
+package application;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.geom.Rectangle2D;
+
+import javax.swing.JPanel;
+
+import dessinableschimie.Atome;
+import dessinablesdivers.Etoile;
+
+/**
+ * Composant graphique qui crée et dessine un atome, lui-meme
+ * composé de particules et d'orbites
+ * 
+ * @author Caroline Houle
+ *
+ */
+
+public class Scene extends JPanel {
+	private static final long serialVersionUID = 1L;
+	private Atome atome=null;
+	private Etoile etoileVerte;
+	private double diamExtEtoile = 15;
+	private int nbNeutrons=1;
+	private int noAtomique=1;
+
+	public Scene() {
+		setBackground(Color.black);
+		creerObjetsDessinables();
+	}
+	
+	/**
+	 * Creation des divers objets dessinables qui ne dépendent
+	 * ni de getWidth ni de getHeight et qui sont prets au demarrage
+	 */
+	private void creerObjetsDessinables () {
+		etoileVerte = new Etoile(10, 10, diamExtEtoile, diamExtEtoile/2.0);
+
+	}
+	
+	/**
+	 * Methode de dessin du composant (redefinition)
+	 * @param g Le contexte graphique
+	 */
+	@Override
+	public void paintComponent(Graphics g) {		
+		super.paintComponent(g);
+		Graphics2D g2d = (Graphics2D) g;
+		
+		g2d.setColor(Color.green);
+
+		atome = new Atome(noAtomique, nbNeutrons, getWidth()/2.0, getHeight()/2.0);
+		atome.dessiner(g2d);
+	
+		g2d.drawString("Ceci devrait être écrit en vert", 10,getHeight()-10);
+		etoileVerte.dessiner(g2d);
+		g2d.translate(diamExtEtoile*2.2, 0); //on espace un peu les etoiles
+		etoileVerte.dessiner(g2d);
+		g2d.translate(diamExtEtoile*2.2, 0);
+		etoileVerte.dessiner(g2d);	
+	
+	}//fin paintComponent
+
+	public int getNbNeutrons() {
+		return nbNeutrons;
+	}
+
+	public void setNbNeutrons(int nbNeutrons) {
+	
+	}
+
+	public int getNoAtomique() {
+		return noAtomique;
+	}
+
+	public void setNoAtomique(int noAtomique) {
+	
+	}
+	
+
+}//fin classe
