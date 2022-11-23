@@ -36,18 +36,18 @@ public class Eprouvette implements Dessinable {
 
 	@Override
 	public void dessiner(Graphics2D g2d) {
+		Graphics2D g2dCopy = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
+		
 		
 		g2d.draw(cercle);
 		
 		mat.translate(0, hauteur);
-		g2d.draw(mat.createTransformedShape(cercle));
+		g2dCopy.fill(mat.createTransformedShape(cercle));		
+		g2dCopy.fill(mat.createTransformedShape(rect2));
 		
-		g2d.draw(rect1);
-		
-		g2d.fill(rect2);
-		
-
+		g2dCopy.translate(0, largeur/2);
+		g2dCopy.draw(rect1);
 	}
 	
 	public String toString() {

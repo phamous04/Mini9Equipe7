@@ -50,6 +50,8 @@ public class Scene extends JPanel {
 	 */
 	private void creerObjetsDessinables() {
 		etoileVerte = new Etoile(10, 10, diamExtEtoile, diamExtEtoile / 2.0);
+		
+		eprouvette = new Eprouvette(250, 10, 20, 50, 0.2);
 
 	}
 
@@ -81,11 +83,20 @@ public class Scene extends JPanel {
 		etoileVerte.dessiner(g2d);
 		
 		
-		//eprouvette = new Eprouvette(, , , , );
-	
+		g2d.setColor(Color.blue);
+		eprouvette.dessiner(g2d);
+		
+		g2d.setColor(Color.orange);
+		g2d.translate(30, 0);
+		eprouvette.dessiner(g2d);
+		
+		g2d.setColor(Color.pink);
+		g2d.translate(30, 0);
+	//	eprouvette.setNiveau(0);
+		eprouvette.dessiner(g2d);
 
-		g2d.translate(diamExtEtoile * 2.2, 0);
-		etoileVerte.dessiner(g2d);
+		
+	
 
 	}// fin paintComponent
 
