@@ -26,10 +26,8 @@ public class Eprouvette implements Dessinable {
 	
 	private void creerLaGeometrie() {
 		
-		
 		cercle = new Ellipse2D.Double(x, y, largeur, largeur);
 		rect1 = new Rectangle2D.Double(x, y, largeur, hauteur);
-		
 		rect2 = new Rectangle2D.Double(x, y, largeur, hauteur*niveau);
 		
 	}

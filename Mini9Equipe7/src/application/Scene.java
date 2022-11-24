@@ -88,11 +88,12 @@ public class Scene extends JPanel {
 		
 		g2d.setColor(Color.orange);
 		g2d.translate(30, 0);
+		eprouvette.setNiveau(0.8);
 		eprouvette.dessiner(g2d);
 		
 		g2d.setColor(Color.pink);
 		g2d.translate(30, 0);
-	//	eprouvette.setNiveau(0);
+		eprouvette.setNiveau(0);
 		eprouvette.dessiner(g2d);
 
 		
