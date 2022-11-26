@@ -30,7 +30,7 @@ public class Scene extends JPanel {
 	private Bordure bordure;
 	private double diamExtEtoile = 15;
 
-	private Eprouvette eprouvette;
+	private Eprouvette eprouvette, eprouvette2;
 
 	private int nbNeutrons = 1;
 	private int noAtomique = 1;
@@ -52,6 +52,8 @@ public class Scene extends JPanel {
 		etoileVerte = new Etoile(10, 10, diamExtEtoile, diamExtEtoile / 2.0);
 		
 		eprouvette = new Eprouvette(250, 10, 20, 50, 0.2);
+		
+		eprouvette2 = new Eprouvette(250, 10, 20, 50, 1);
 
 	}
 
@@ -84,12 +86,12 @@ public class Scene extends JPanel {
 		
 		
 		g2d.setColor(Color.blue);
+		eprouvette.setNiveau(0.4);
 		eprouvette.dessiner(g2d);
 		
 		g2d.setColor(Color.orange);
 		g2d.translate(30, 0);
-		eprouvette.setNiveau(0.8);
-		eprouvette.dessiner(g2d);
+		eprouvette2.dessiner(g2d);
 		
 		g2d.setColor(Color.pink);
 		g2d.translate(30, 0);

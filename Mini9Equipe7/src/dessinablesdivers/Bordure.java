@@ -67,7 +67,7 @@ public class Bordure implements Dessinable {
 	}
 
 	/**
-	 * Permet d'acceder au nombre de réétitions actuelle
+	 * Permet d'acceder au nombre de répétitions actuelle
 	 * 
 	 * @return le nombres de répétitions actuelle
 	 */
