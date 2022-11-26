@@ -17,7 +17,6 @@ public class Atome implements Dessinable {
 	private ArrayList<Particule> neutrons;
 	private ArrayList<Particule> electrons;
 	private ArrayList<Orbite> orbites;
-	ArrayList<Dessinable> fourreTout = new ArrayList<Dessinable>();
 
 	private int nbProtons, nbElectrons, nbNeutrons, noAtomique, nbOrbites = 3;
 	private double centreX, centreY;
@@ -88,7 +87,7 @@ public class Atome implements Dessinable {
 			double aleatY = -variationMaxNeutrons + Math.random() * 2 * variationMaxNeutrons;
 			Particule p = new Particule(centreX + aleatX, centreY + aleatY, diamPN, TypeParticule.NEUTRON);
 			p.setCouleurFond(Color.lightGray);
-			fourreTout.add(p);
+			neutrons.add(p);
 		}
 
 		protons = new ArrayList<Particule>();
@@ -99,7 +98,7 @@ public class Atome implements Dessinable {
 			double aleatY = -variationMaxProtons + Math.random() * 2 * variationMaxProtons;
 			Particule p = new Particule(centreX + aleatX, centreY + aleatY, diamPN, TypeParticule.PROTON);
 			p.setCouleurFond(Color.magenta);
-			fourreTout.add(p);
+			neutrons.add(p);
 		}
 	}// fin creerProtonsEtNeutrons
 
@@ -108,11 +107,10 @@ public class Atome implements Dessinable {
 	 * distinctes
 	 */
 	private void creerOrbitesEtElectrons() {
-		fourreTout = new ArrayList<Dessinable>();
 		orbites = new ArrayList<Orbite>();
 		for (int k = 0; k < nbOrbites; k++) {
 			double d = 2 * (diametreNoyau + (k + 1) * distEntreOrbites);
-			fourreTout.add(new Orbite(centreX, centreY, d));
+			orbites.add(new Orbite(centreX, centreY, d));
 		}
 
 		electrons = new ArrayList<Particule>();
@@ -127,7 +125,7 @@ public class Atome implements Dessinable {
 						+ (diametreNoyau + (k + 1) * (distEntreOrbites)) * Math.sin(j * 2 * Math.PI / nbPourCetOrbite);
 				Particule p = new Particule(posX, posY, diamE, TypeParticule.ELECTRON);
 				p.setCouleurFond(Color.yellow);
-				fourreTout.add(p);
+				electrons.add(p);
 			}
 		}
 	}// fin creerOrbitesEtElectrons
@@ -141,9 +139,7 @@ public class Atome implements Dessinable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 
-		for (Dessinable d : fourreTout)
-			d.dessiner(g2d);
-		/*for (Orbite p : orbites) {
+		for (Orbite p : orbites) {
 			p.dessiner(g2d);
 		}
 
@@ -157,7 +153,7 @@ public class Atome implements Dessinable {
 
 		for (Particule p : electrons) {
 			p.dessiner(g2d);
-		}*/
+		}
 
 	}// fin dessiner
 
