@@ -91,8 +91,8 @@ public class Bordure implements Dessinable {
 	 */
 	@Override
 	public String toString() {
-		return "Bordure [xPos=" + xPos + ", yPos=" + yPos + ", width=" + width + ", height=" + height
-				+ ", nbRepetitions=" + nbRepetitions + "]";
+		return "Bordure [xPos=" + xPos + ", yPos=" + yPos + ", largeur=" + width + ", hauteur=" + height
+				+ ", repetitions=" + nbRepetitions + "]";
 	}
 
 }
